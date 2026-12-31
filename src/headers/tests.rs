@@ -1,4 +1,3 @@
-#[cfg(test)]
 use crate::headers::OrderedRange;
 
 #[test]
@@ -11,7 +10,6 @@ fn unsuccessful_ordered_range() {
     assert!(OrderedRange::new(11..=10).is_err())
 }
 
-#[cfg(test)]
 mod content_range {
     use crate::headers::{
         InvalidOrderedRange, OrderedRange,
@@ -232,7 +230,6 @@ mod content_range {
     }
 }
 
-#[cfg(test)]
 mod range {
     use crate::headers::{OrderedRange, ParseHttpRangeOrContentRangeError, range::HttpRange};
 
@@ -381,7 +378,6 @@ mod range {
     }
 }
 
-#[cfg(test)]
 mod content_range_parsing_errors {
     use crate::headers::{ParseHttpRangeOrContentRangeError, content_range::HttpContentRange};
 
@@ -447,7 +443,6 @@ mod content_range_parsing_errors {
     }
 }
 
-#[cfg(test)]
 mod file_range {
     use crate::{
         file_range,
@@ -637,7 +632,6 @@ mod file_range {
     }
 }
 
-#[cfg(test)]
 mod serve_file {
     use bytes::Bytes;
 
