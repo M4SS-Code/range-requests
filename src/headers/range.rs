@@ -5,6 +5,7 @@ use std::{
     str::FromStr,
 };
 
+#[cfg(feature = "http")]
 use http::HeaderValue;
 
 use crate::headers::{OrderedRange, ParseHttpRangeOrContentRangeError, UNIT, u64_unprefixed_parse};
@@ -65,6 +66,7 @@ impl FromStr for HttpRange {
     }
 }
 
+#[cfg(feature = "http")]
 impl From<&HttpRange> for HeaderValue {
     fn from(value: &HttpRange) -> Self {
         HeaderValue::from_maybe_shared(value.to_string())
@@ -72,6 +74,7 @@ impl From<&HttpRange> for HeaderValue {
     }
 }
 
+#[cfg(feature = "http")]
 impl TryFrom<&HeaderValue> for HttpRange {
     type Error = ParseHttpRangeOrContentRangeError;
     fn try_from(value: &HeaderValue) -> Result<Self, Self::Error> {

@@ -5,6 +5,7 @@ use std::{
 };
 
 pub mod content_range;
+#[cfg(feature = "http")]
 pub mod if_range;
 pub mod range;
 #[cfg(test)]

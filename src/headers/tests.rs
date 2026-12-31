@@ -745,7 +745,7 @@ mod axum_range_extractor {
     }
 }
 
-#[cfg(test)]
+#[cfg(feature = "http")]
 mod if_range {
     use http::HeaderValue;
 

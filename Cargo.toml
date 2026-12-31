@@ -20,9 +20,10 @@ rustdoc-args = ["--cfg", "docsrs"]
 [dependencies]
 axum-core = { version = "0.5", optional = true }
 bytes = "1"
-http = "1"
+http = { version = "1", optional = true }
 thiserror = "2"
 
 [features]
-default = []
-axum = ["dep:axum-core"]
+default = ["http"]
+http = ["dep:http"]
+axum = ["dep:axum-core", "http"]

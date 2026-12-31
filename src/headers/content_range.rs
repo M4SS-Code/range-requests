@@ -4,6 +4,7 @@ use std::{
     str::FromStr,
 };
 
+#[cfg(feature = "http")]
 use http::HeaderValue;
 
 use crate::headers::{
@@ -206,6 +207,7 @@ impl FromStr for ParsedSize {
     }
 }
 
+#[cfg(feature = "http")]
 impl From<&HttpContentRange> for HeaderValue {
     fn from(value: &HttpContentRange) -> Self {
         HeaderValue::from_maybe_shared(value.to_string())
@@ -213,6 +215,7 @@ impl From<&HttpContentRange> for HeaderValue {
     }
 }
 
+#[cfg(feature = "http")]
 impl TryFrom<&HeaderValue> for HttpContentRange {
     type Error = ParseHttpRangeOrContentRangeError;
     fn try_from(value: &HeaderValue) -> Result<Self, Self::Error> {
